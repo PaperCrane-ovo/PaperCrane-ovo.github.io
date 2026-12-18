@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" role="img" aria-labelledby="diagram-title">
+  <title id="diagram-title">Zola Blog 与 Notes 站点结构示意图</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#087e96" />
+    </marker>
+  </defs>
+
+  <rect width="760" height="320" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- Root -->
+  <rect x="250" y="24" width="260" height="64" rx="10" fill="#087e96" />
+  <text x="380" y="51" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ffffff">/ (根路径)</text>
+  <text x="380" y="73" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#e0f2fe">初期 redirect_to = "blog" · 未来可改个人主页</text>
+
+  <!-- Connectors -->
+  <path d="M 320 88 L 195 148" stroke="#087e96" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+  <path d="M 440 88 L 565 148" stroke="#087e96" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+
+  <!-- Blog -->
+  <rect x="55" y="152" width="280" height="132" rx="10" fill="#ffffff" stroke="#087e96" stroke-width="2" />
+  <text x="195" y="182" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f172a">/blog/</text>
+  <text x="195" y="207" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#334155">sort_by = "date"（按日期倒序）</text>
+  <text x="195" y="231" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#334155">paginate_by = 10（开启分页）</text>
+  <text x="195" y="255" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748b">例：content/blog/hello-world.md</text>
+
+  <!-- Notes -->
+  <rect x="425" y="152" width="280" height="132" rx="10" fill="#ffffff" stroke="#087e96" stroke-width="2" />
+  <text x="565" y="182" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f172a">/notes/</text>
+  <text x="565" y="207" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#334155">sort_by = "weight"（结构化排序）</text>
+  <text x="565" y="231" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#334155">Page Bundle 资源共置 + KaTeX</text>
+  <text x="565" y="255" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748b">例：content/notes/sample-note/index.md</text>
+</svg>

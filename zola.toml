@@ -1,0 +1,97 @@
+# Zola 站点主配置文件（适用 Zola 0.23+ 与 tabi v5.0.0+）
+base_url = "https://PaperCrane-ovo.github.io"
+
+# 站点标题暂且置空；已通过 templates/partials/title.html 兼容空标题。
+# 日后启用正式个人主页时，可在此填写站点标题（例如：title = "PaperCrane"）
+title = ""
+description = ""
+# author = "PaperCrane-ovo"
+
+# 默认语言设置为简体中文，对应 themes/tabi/i18n/zh-Hans.toml
+default_language = "zh-Hans"
+
+theme = "tabi"
+compile_sass = true
+minify_html = true
+# 官方预编译 Zola（含本地 winget 与 getzola/github-pages Docker 镜像）未启用 `--features indexing-zh`，
+# 对 `zh-Hans` 开启内置索引会直接报错。若日后改用自行编译的 `indexing-zh` 版 Zola 或集成 Pagefind 等外置搜索，可再开启。
+build_search_index = false
+generate_feeds = true
+
+# 开启标签分类系统，并为标签生成订阅 Feed
+taxonomies = [
+    { name = "tags", feed = true },
+]
+
+# [search]
+# include_title = true
+# include_description = true
+# include_path = true
+# include_content = true
+# index_format = "elasticlunr_json"
+
+[markdown]
+bottom_footnotes = true
+smart_punctuation = true
+# 为外部链接添加外链提示图标
+external_links_class = "external"
+# 支持 GitHub 风格提示块（如 `> [!NOTE]`）
+github_alerts = true
+
+[markdown.highlighting]
+# Zola 0.23 使用 Giallo 语法高亮；tabi 使用 class 模式配合内置深色代码块背景
+theme = "catppuccin-frappe"
+style = "class"
+error_on_missing_language = true
+
+[link_checker]
+# 内部失效链接直接报错，避免线上出现死链
+internal_level = "error"
+
+[extra]
+# 明暗主题切换按钮（default_theme 留空时默认跟随系统深浅色设置）
+theme_switcher = true
+default_theme = ""
+override_serif_with_sans = false
+
+# 皮肤配色（可选：blue, lavender, mint, red, sakura, teal, monochrome 等）
+skin = ""
+
+# 文章页面功能（遵循 page > section > zola.toml 优先级）
+toc = true
+copy_button = true
+quick_navigation_buttons = true
+# 全局默认按需关闭 KaTeX；在 notes/_index.md 或单篇文章 [extra] 中按需开启
+katex = false
+
+# 元信息与上下篇导航
+show_reading_time = true
+show_date = true
+post_listing_date = "date"
+show_previous_next_article_links = true
+
+# 默认中文站点无需加载内置拉丁字符子集 CSS
+enable_subset = false
+enable_csp = true
+feed_icon = true
+
+# 顶部导航栏菜单
+# 说明：tabi 会尝试用 i18n 中的键翻译小写 name；使用首字母大写可原样显示英文入口名。
+# 如需显示中文导航，可改为 { name = "blog", ... }（显示“博客”）、{ name = "笔记", ... }、{ name = "tags", ... }（显示“标签”）。
+menu = [
+    { name = "Blog", url = "blog", trailing_slash = true },
+    { name = "Notes", url = "notes", trailing_slash = true },
+    { name = "Tags", url = "tags", trailing_slash = true },
+]
+
+# 页脚社交链接
+socials = [
+    { name = "github", url = "https://github.com/PaperCrane-ovo", icon = "github" },
+]
+
+# 推送到 GitHub 后可取消注释，用于页脚“网站源码”及文章历史记录链接
+# remote_repository_url = "https://github.com/PaperCrane-ovo/PaperCrane-ovo.github.io"
+# remote_repository_git_platform = "github"
+# remote_repository_branch = "main"
+# show_remote_source = true
+# show_remote_changes = true
